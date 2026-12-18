@@ -5,11 +5,13 @@
 const express = require('express');
 const axios = require('axios');
 const _ = require('lodash');
+const helmet = require('helmet');
 
 const app = express();
 const paymentsApi = process.env.PAYMENTS_API_URL || 'http://localhost:5080';
 
-app.use(express.json());
+app.use(helmet());
+app.use(express.json({ limit: '100kb' }));
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
